@@ -1,0 +1,10 @@
+#/N/TTS configuration; NTTS_TOKEN overrides token
+#Mon Nov 16 20:55:48 UTC 2026
+allow_player_effects=true
+default_speaker=narrator_d3
+effect=
+enabled=true
+max_text_length=300
+mode=local
+token=
+voice_mode=random

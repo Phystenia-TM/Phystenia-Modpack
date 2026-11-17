@@ -1,0 +1,19 @@
+#/N/TTS configuration; NTTS_TOKEN overrides token
+#Wed Oct 21 21:02:25 CEST 2026
+allow_player_effects=true
+cache_ttl_minutes=1440
+default_speaker=narrator_d3
+disk_cache_directory=config/ntts-cache
+disk_cache_enabled=false
+disk_cache_mb=256
+effect=
+enabled=true
+max_text_length=300
+memory_cache_enabled=true
+memory_cache_mb=16
+metrics_bind_address=127.0.0.1
+metrics_enabled=false
+metrics_port=9464
+mode=local
+token=
+voice_mode=random

@@ -1,0 +1,7 @@
+# Secrets: keep only *.example templates in git
+ntts.properties
+phystenia-server.json
+
+# Build output
+dist/
+__pycache__/
