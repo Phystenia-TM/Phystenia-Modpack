@@ -112,9 +112,9 @@ jobs:
           DE1_SSH_KEY: ${{ secrets.DE1_SSH_KEY }}
         run: |
           test -n "$DE1_SSH_KEY"
-          printf '%s\n' "$DE1_SSH_KEY" > ~/.ssh/de1_key
-          chmod 600 ~/.ssh/de1_key
-          ssh -i ~/.ssh/de1_key -o IdentitiesOnly=yes -o UserKnownHostsFile=~/.ssh/known_hosts modpack-deploy@177.1.187.72 publish < /tmp/release-out/client-release.tar.gz
+          python3 -c 'import base64,os,pathlib; v=os.environ["DE1_SSH_KEY"].replace("\r","").strip(); b=(v+"\n").encode() if "BEGIN " in v else base64.b64decode("".join(v.split())); p=pathlib.Path.home()/".ssh/de1_key"; p.write_bytes(b if b.endswith(b"\n") else b+b"\n"); p.chmod(0o600)'
+          ssh-keygen -yf ~/.ssh/de1_key >/dev/null
+          ssh -i ~/.ssh/de1_key -o BatchMode=yes -o IdentitiesOnly=yes -o UserKnownHostsFile=~/.ssh/known_hosts modpack-deploy@177.1.187.72 publish < /tmp/release-out/client-release.tar.gz
 
       - name: Sync server modpack to PL-1
         if: steps.meta.outputs.target == 'both' || steps.meta.outputs.target == 'pl1-only'
@@ -122,9 +122,9 @@ jobs:
           PL1_SSH_KEY: ${{ secrets.PL1_SSH_KEY }}
         run: |
           test -n "$PL1_SSH_KEY"
-          printf '%s\n' "$PL1_SSH_KEY" > ~/.ssh/pl1_key
-          chmod 600 ~/.ssh/pl1_key
-          ssh -i ~/.ssh/pl1_key -o IdentitiesOnly=yes -o UserKnownHostsFile=~/.ssh/known_hosts modpack-sync@80.47.3.89 sync < /tmp/release-out/server-sync.tar.gz
+          python3 -c 'import base64,os,pathlib; v=os.environ["PL1_SSH_KEY"].replace("\r","").strip(); b=(v+"\n").encode() if "BEGIN " in v else base64.b64decode("".join(v.split())); p=pathlib.Path.home()/".ssh/pl1_key"; p.write_bytes(b if b.endswith(b"\n") else b+b"\n"); p.chmod(0o600)'
+          ssh-keygen -yf ~/.ssh/pl1_key >/dev/null
+          ssh -i ~/.ssh/pl1_key -o BatchMode=yes -o IdentitiesOnly=yes -o UserKnownHostsFile=~/.ssh/known_hosts modpack-sync@80.47.3.89 sync < /tmp/release-out/server-sync.tar.gz
 
       - name: Remove temporary SSH keys
         if: always()
