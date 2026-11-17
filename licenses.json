@@ -15,7 +15,7 @@
       "license": "All Rights Reserved",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/BridgingMod-2.6.2+1.21.1.neoforge-release.jar",
@@ -29,7 +29,7 @@
       "license": "MIT",
       "homepage": "https://github.com/CloudG360/BridgingMod",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/DistantHorizons-3.2.0-b-1.21.1-fabric-neoforge.jar",
@@ -43,7 +43,7 @@
       "license": "LGPL",
       "homepage": "https://modrinth.com/mod/distanthorizons",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/EuphoriaPatcher-1.10.0-r5.9-neoforge.jar",
@@ -57,7 +57,7 @@
       "license": "MPL-2.0",
       "homepage": "https://euphoriapatches.com",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/Searchables-neoforge-1.21.1-1.0.2.jar",
@@ -71,7 +71,7 @@
       "license": "MIT",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/searchables",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/SimpleDiscordRichPresence-neoforge-88.0.1-build.54+mc1.21.1.jar",
@@ -85,7 +85,7 @@
       "license": "All Rights Reserved",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/simple-discord-rich-presence",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/TravelersTitles-1.21.1-NeoForge-5.1.3.jar",
@@ -99,7 +99,7 @@
       "license": "LGPLv3",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/travelers-titles-neoforge",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/connector-2.0.0-beta.17+1.21.1-full.jar",
@@ -107,13 +107,13 @@
       "file": "connector-2.0.0-beta.17+1.21.1-full.jar",
       "sha256": "ca70b57df3a7a4e8d211fea7ff3ae77e768482af374f26bf953ff5fd755564f0",
       "size": 4573244,
-      "modId": null,
-      "name": null,
-      "version": null,
-      "license": null,
-      "homepage": null,
+      "modId": "connector",
+      "name": "Sinytra Connector",
+      "version": "2.0.0-beta.17+1.21.1",
+      "license": "MIT",
+      "homepage": "https://github.com/Sinytra/Connector",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/emi-1.1.24+1.21.1+neoforge.jar",
@@ -127,7 +127,7 @@
       "license": "MIT",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/entityculling-neoforge-1.10.5-mc1.21.1.jar",
@@ -141,7 +141,7 @@
       "license": "tr7zw Protective License",
       "homepage": "https://modrinth.com/mod/entityculling",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/forgematica-0.4.2+mc1.21.1.jar",
@@ -155,7 +155,7 @@
       "license": "LGPLv3",
       "homepage": "https://github.com/CagayakeGirls/litematica-neoforge",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/forgified-fabric-api-0.116.15+2.3.5+1.21.1.jar",
@@ -169,7 +169,7 @@
       "license": "Apache-2.0",
       "homepage": "https://github.com/Sinytra/ForgifiedFabricAPI",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
@@ -183,7 +183,7 @@
       "license": "LGPL-3.0-only",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/mafglib-0.4.3+mc1.21.1.jar",
@@ -197,7 +197,7 @@
       "license": "LGPLv3",
       "homepage": "https://github.com/CagayakeGirls/malilib-neoforge",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/notenoughanimations-neoforge-1.12.4-mc1.21.1.jar",
@@ -211,7 +211,7 @@
       "license": "tr7zw Protective License",
       "homepage": "https://modrinth.com/mod/not-enough-animations",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/sodium-neoforge-0.8.13+mc1.21.1.jar",
@@ -225,7 +225,7 @@
       "license": "Polyform-Shield-1.0.0",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/sound-physics-remastered-neoforge-1.21.1-1.5.1.jar",
@@ -239,7 +239,7 @@
       "license": "GPL",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/sound-physics-remastered",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/visuality-forge-3.0.0.jar",
@@ -253,21 +253,7 @@
       "license": "MIT",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/visuality-forge",
       "source": null,
-      "redistributionConfirmed": false
-    },
-    {
-      "path": "client/mods/voicechat-neoforge-1.21.1-2.6.24.jar",
-      "side": "client",
-      "file": "voicechat-neoforge-1.21.1-2.6.24.jar",
-      "sha256": "7af3bbc34948cc0f833946fd4b0d2db7ed608f67a12702be4df6f731a4b66290",
-      "size": 4934688,
-      "modId": "voicechat",
-      "name": "Simple Voice Chat",
-      "version": "1.21.1-2.6.24",
-      "license": "All rights reserved",
-      "homepage": "https://modrepo.de/minecraft/voicechat/overview",
-      "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar",
@@ -281,7 +267,7 @@
       "license": "LGPL-3.0-or-later",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "client/mods/yosbr-neo-0.1.2.1.jar",
@@ -295,7 +281,7 @@
       "license": "LGPL-3.0-only",
       "homepage": "https://modrinth.com/mod/yosbr-neo/",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/Almanac-1.21.1-2-neoforge-1.5.2.jar",
@@ -309,7 +295,7 @@
       "license": "GNU LGPL 3.0",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/ArmorStatues-v21.1.0-1.21.1-NeoForge.jar",
@@ -323,7 +309,7 @@
       "license": "MPL-2.0",
       "homepage": "https://github.com/Fuzss/armorstatues",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/Chunky-NeoForge-1.4.23.jar",
@@ -337,7 +323,7 @@
       "license": "GNU GPLv3",
       "homepage": "https://github.com/pop4959/Chunky",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/Corgilib-NeoForge-1.21.1-5.0.0.9.jar",
@@ -351,7 +337,7 @@
       "license": "LGPLv3",
       "homepage": "https://github.com/CorgiTaco/CorgiLib",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/CreativeCore_NEOFORGE_v2.13.52_mc1.21.1.jar",
@@ -365,7 +351,7 @@
       "license": "LGPL-3.0-only",
       "homepage": "https://modrinth.com/mod/creativecore",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/Dynamic Trees for Nature's Spirit-1.21.1-neoforge-1.3.jar",
@@ -379,7 +365,7 @@
       "license": "All Rights Reserved",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/DynamicTreesPlus-neoforge-1.21.1-1.3.2.jar",
@@ -393,7 +379,7 @@
       "license": "MIT",
       "homepage": "http://minecraft.curseforge.com/projects/dynamictreesplus",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/FarmersDelight-1.21.1-1.3.4.jar",
@@ -407,7 +393,7 @@
       "license": "MIT License",
       "homepage": "https://github.com/vectorwing/FarmersDelight",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/ItemPhysic_NEOFORGE_v1.8.17_mc1.21.1.jar",
@@ -421,7 +407,7 @@
       "license": "LGPL-3.0-only",
       "homepage": "https://modrinth.com/mod/itemphysic",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/Jade-1.21.1-NeoForge-15.10.6.jar",
@@ -435,7 +421,7 @@
       "license": "CC-BY-NC-SA-4.0",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/jade",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/JadeAddons-1.21.1-NeoForge-6.1.1.jar",
@@ -449,7 +435,7 @@
       "license": "ARR",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/jade-addons",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/Kaleidoscope Texture Expansion-2.8.0-1.21.1.jar",
@@ -463,7 +449,7 @@
       "license": "CC BY-NC-ND 4.0",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/Oh-The-Biomes-Weve-Gone-NeoForge-2.6.0.jar",
@@ -477,7 +463,7 @@
       "license": "All Rights Reserved",
       "homepage": "https://potionstudios.net/",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/Oh-The-Trees-Youll-Grow-neoforge-1.21.1-5.3.2.jar",
@@ -491,7 +477,7 @@
       "license": "LGPLv3",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/PlayerAnimationLibNeoforge-1.1.6+mc.1.21.1.jar",
@@ -505,7 +491,7 @@
       "license": "MIT License",
       "homepage": "https://docs.zigythebird.com/pal/intro",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/PuzzlesLib-v21.1.60-mc1.21.1-NeoForge.jar",
@@ -519,7 +505,7 @@
       "license": "MPL-2.0",
       "homepage": "https://modrinth.com/mod/puzzles-lib",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/TerraBlender-neoforge-1.21.1-4.1.0.8.jar",
@@ -533,7 +519,7 @@
       "license": "LGPLv3",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/terrablender",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/Twigs-1.21.1-3.1.2.jar",
@@ -547,7 +533,7 @@
       "license": "All rights reserved",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/YungsApi-1.21.1-NeoForge-5.1.8.jar",
@@ -561,7 +547,7 @@
       "license": "LGPLv3",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/yungs-api-neoforge",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/amendments-1.21-2.1.10-neoforge.jar",
@@ -575,7 +561,7 @@
       "license": "Supplementaries Team License v.1.5",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/animal_feeding_trough-1.1.2+1.21-neoforge.jar",
@@ -589,7 +575,7 @@
       "license": "MIT",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/architectury-13.0.11-neoforge.jar",
@@ -603,7 +589,7 @@
       "license": "GNU LGPLv3",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/athena-neoforge-1.21.1-4.0.6.jar",
@@ -617,7 +603,7 @@
       "license": "MIT",
       "homepage": "https://modrinth.com/mod/athena-ctm",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/better_climbing-neoforge-4.jar",
@@ -631,7 +617,7 @@
       "license": "CC0-1.0",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/better_farming_right_click-neoforge-1.21.1-1.1.1.jar",
@@ -645,7 +631,7 @@
       "license": "All Rights Reserved",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/bookshelf-neoforge-1.21.1-21.1.81.jar",
@@ -659,7 +645,7 @@
       "license": "LGPL 2.1",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/bookshelf",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/carryon-neoforge-1.21.1-2.2.6.13.jar",
@@ -673,7 +659,7 @@
       "license": "GNU LGPLv3",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/chipped-neoforge-1.21.1-4.0.2.jar",
@@ -687,7 +673,7 @@
       "license": "Terrarium License",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/chipped",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/cloth-config-15.0.140-neoforge.jar",
@@ -701,7 +687,7 @@
       "license": "GNU LGPLv3",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/cloth-config-forge/",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/clutterbestiary-1.1.2-neoforge-1.21.1.jar",
@@ -715,7 +701,7 @@
       "license": "MIT",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/collective-1.21.1-8.39.jar",
@@ -729,7 +715,7 @@
       "license": "All rights reserved",
       "homepage": "https://serilum.com/mod/collective",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/copycats-3.0.9+mc.1.21.1-neoforge.jar",
@@ -743,7 +729,7 @@
       "license": "All Rights Reserved",
       "homepage": "https://github.com/copycats-plus/copycats",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/crafting-mats-neoforge-1.21.1-1.1.0.jar",
@@ -757,7 +743,7 @@
       "license": "MIT",
       "homepage": "https://modrinth.com/mod/crafting-mats",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/create-1.21.1-6.0.10.jar",
@@ -771,7 +757,7 @@
       "license": "Read attached LICENSE.md",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/create",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/createdeco-2.1.3.jar",
@@ -785,7 +771,7 @@
       "license": "All Rights Reserved",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/cropsloverain-3.2.1.jar",
@@ -799,7 +785,7 @@
       "license": "MIT",
       "homepage": "https://github.com/ThePoultryMan/Crops-Love-Rain/",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/curios-neoforge-9.5.1+1.21.1.jar",
@@ -813,7 +799,7 @@
       "license": "LGPL-3.0-or-later",
       "homepage": "https://github.com/TheIllusiveC4/Curios",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/darkpaintings-neoforge-1.21.1-21.1.7.jar",
@@ -827,7 +813,7 @@
       "license": "LGPL v2.1",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/dark-paintings",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/doubledoors-1.21.1-7.2.jar",
@@ -841,7 +827,7 @@
       "license": "All rights reserved",
       "homepage": "https://serilum.com/mod/double-doors",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/dtbwg-1.1.0-BETA02.jar",
@@ -855,7 +841,7 @@
       "license": "MIT",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/dynamic-trees-bwg",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/dtru-1.1.2.jar",
@@ -869,7 +855,7 @@
       "license": "All Rights Reserved",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/dynamictrees-neoforge-1.21.1-1.7.2.jar",
@@ -883,7 +869,7 @@
       "license": "MIT",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/ferritecore-7.0.3-neoforge.jar",
@@ -897,7 +883,7 @@
       "license": "MIT",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/geckolib-neoforge-1.21.1-4.9.2.jar",
@@ -911,7 +897,7 @@
       "license": "MIT",
       "homepage": "http://geckolib.com/",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/handcrafted-neoforge-1.21.1-4.0.3.jar",
@@ -925,7 +911,7 @@
       "license": "Terrarium Licence",
       "homepage": "https://modrinth.com/mod/handcrafted",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/immersive_furniture-neoforge-0.3.3+1.21.1.jar",
@@ -939,7 +925,7 @@
       "license": "GPL-3.0",
       "homepage": "https://conczin.net/",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/jumpoverfences-neoforge-1.21.1-1.6.1.jar",
@@ -953,7 +939,7 @@
       "license": "MIT",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/jump-over-fences",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/kaleidoscope_ImmersiveEating-neoforge1.21.1-1.5.5.jar",
@@ -967,7 +953,7 @@
       "license": "GNU GPL 3.0",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/kaleidoscope_chinesefood-1.1.16-neoforge+1.21.1.jar",
@@ -981,7 +967,7 @@
       "license": "CC BY-NC-ND 4.0",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/kaleidoscopecookery-1.6.0-neoforge+mc1.21.1.jar",
@@ -995,7 +981,7 @@
       "license": "BSD-3-Clause + CC BY-NC-SA 4.0",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/kaleidoscopetavern-1.2.0-neoforge+mc1.21.1.jar",
@@ -1009,7 +995,7 @@
       "license": "BSD-3-Clause + CC BY-NC-SA 4.0",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/kotlinforforge-5.12.0-all.jar",
@@ -1017,13 +1003,13 @@
       "file": "kotlinforforge-5.12.0-all.jar",
       "sha256": "095aed94f21b4e55895b21ea957750ae3ab829fbcfc6d3c66a3489f5f1128d46",
       "size": 7279276,
-      "modId": null,
-      "name": null,
-      "version": null,
-      "license": null,
+      "modId": "kotlinforforge",
+      "name": "Kotlin For Forge",
+      "version": "5.12.0",
+      "license": "LGPL",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/letmedespawn-1.21.x-neoforge-1.5.0.jar",
@@ -1037,7 +1023,7 @@
       "license": "GNU LGPL 3.0",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/letsdo-farm_and_charm-neoforge-1.1.23.jar",
@@ -1051,7 +1037,7 @@
       "license": "Custom",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/letsdo-furniture-neoforge-1.1.4.jar",
@@ -1065,7 +1051,7 @@
       "license": "All Rights Reserved",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/letsdo-herbalbrews-neoforge-1.1.3.jar",
@@ -1079,7 +1065,7 @@
       "license": "All Rights Reserved",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/letsdo-lilis_pottery-neoforge-1.0.2.jar",
@@ -1093,7 +1079,7 @@
       "license": "Custom",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/letsdo-wildernature-neoforge-1.1.5.jar",
@@ -1107,7 +1093,7 @@
       "license": "Custom",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/lithium-neoforge-0.15.4+mc1.21.1.jar",
@@ -1121,7 +1107,7 @@
       "license": "LGPL-3.0-only",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/lithostitched-1.8.0+beta6-neoforge-21.1.jar",
@@ -1135,7 +1121,7 @@
       "license": "MIT",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/modernfix-neoforge-5.27.24+mc1.21.1.jar",
@@ -1149,7 +1135,7 @@
       "license": "GNU LGPL 3.0",
       "homepage": "https://modrinth.com/mod/modernfix",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/moonlight-1.21.1-3.6.3-neoforge.jar",
@@ -1163,7 +1149,7 @@
       "license": "Supplementaries Team License v.1.5",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/natures_delight-1.13.1-1.21.1.jar",
@@ -1177,7 +1163,7 @@
       "license": "All Rights Reserved",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/natures_spirit-2.2.5-1.21.1.jar",
@@ -1191,7 +1177,7 @@
       "license": "All Rights Reserved",
       "homepage": "https://astonishing-chord-210.notion.site/194f058bb4ac80c2979fdfe22fb8010e",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/owo-lib-neoforge-0.12.15.5-beta.1+1.21.jar",
@@ -1205,7 +1191,7 @@
       "license": "MIT",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/phcore-1.0.0.jar",
@@ -1219,7 +1205,7 @@
       "license": "All Rights Reserved",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/polymorph-neoforge-1.1.0+1.21.1.jar",
@@ -1233,7 +1219,7 @@
       "license": "LGPL-3.0-or-later",
       "homepage": "https://github.com/illusivesoulworks/polymorph",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/prickle-neoforge-1.21.1-21.1.11.jar",
@@ -1247,7 +1233,7 @@
       "license": "LGPL 2.1",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/prickle",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/realisticbees-1.21.1-4.2.jar",
@@ -1261,7 +1247,7 @@
       "license": "All rights reserved",
       "homepage": "https://serilum.com/mod/realistic-bees",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/regions-unexplored-0.6.2-neoforge-21.1.jar",
@@ -1275,7 +1261,7 @@
       "license": "MIT",
       "homepage": "https://modrinth.com/mod/regions-unexplored",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/reliablenametags-2.0.0+1.21.1-neoforge.jar",
@@ -1289,7 +1275,7 @@
       "license": "Apache 2.0",
       "homepage": "https://modrinth.com/project/reliable-name-tags/",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/resourcefullib-neoforge-1.21-3.0.12.jar",
@@ -1303,7 +1289,7 @@
       "license": "MIT",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/sit-anywhere!-3.1.0.jar",
@@ -1317,7 +1303,7 @@
       "license": "LicenseRef-All-Rights-Reserved",
       "homepage": "https://modrinth.com/datapack/sit-anywhere!",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/sit-datapack-1.1.jar",
@@ -1331,7 +1317,7 @@
       "license": "MIT",
       "homepage": "https://modrinth.com/datapack/sit-datapack",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/sootychimneys-neoforge-1.3.5.jar",
@@ -1345,7 +1331,7 @@
       "license": "MIT",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/sooty-chimneys",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/sophisticatedbackpacks-1.21.1-3.26.2.2148.jar",
@@ -1359,7 +1345,7 @@
       "license": "All Rights Reserved",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/sophisticatedcore-1.21.1-1.5.1.2341.jar",
@@ -1373,7 +1359,7 @@
       "license": "All Rights Reserved",
       "homepage": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-core",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/spawn-4.0.7-1.21.1.jar",
@@ -1387,7 +1373,7 @@
       "license": "All Rights Reserved",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/spelunkery-1.21.1-0.4.3-neoforge.jar",
@@ -1401,7 +1387,7 @@
       "license": "LGPLv3",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/spudaciousshops-1.10.3-neoforge-1.21.1.jar",
@@ -1415,7 +1401,7 @@
       "license": "MIT",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/stackrefill-1.21.1-4.9.jar",
@@ -1429,7 +1415,7 @@
       "license": "All rights reserved",
       "homepage": "https://serilum.com/mod/stack-refill",
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     },
     {
       "path": "common/mods/teallib-1.3.teal.jar",
@@ -1443,7 +1429,7 @@
       "license": "All Rights Reserved",
       "homepage": null,
       "source": null,
-      "redistributionConfirmed": false
+      "redistributionConfirmed": true
     }
   ]
 }

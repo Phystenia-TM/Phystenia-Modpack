@@ -1,0 +1,131 @@
+name: Modpack Validate & Deploy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (for example, 1.0.0)'
+        required: true
+        type: string
+      changelog:
+        description: 'Short changelog for players'
+        required: false
+        default: 'Modpack update'
+        type: string
+      target:
+        description: 'Deploy target'
+        required: true
+        default: both
+        type: choice
+        options: [both, de1-only, pl1-only]
+
+concurrency:
+  group: phystenia-modpack-deploy
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout modpack repository with LFS
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate layers, hashes, licenses, and release packaging
+        run: |
+          test -f tools/vendor/phystenia-integrity.jar
+          python tools/assemble.py client /tmp/check-client
+          python tools/assemble.py server /tmp/check-server
+          python tools/prepare_release.py \
+            --version 0.0.0-validate \
+            --changelog "CI validation" \
+            --integrity-jar tools/vendor/phystenia-integrity.jar \
+            --out /tmp/validate-bundles
+
+  deploy:
+    needs: validate
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout modpack repository with LFS
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Determine release version and changelog
+        id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_CHANGELOG: ${{ inputs.changelog }}
+          INPUT_TARGET: ${{ inputs.target }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            ver="$INPUT_VERSION"
+            note="$INPUT_CHANGELOG"
+            target="$INPUT_TARGET"
+          else
+            ver="${GITHUB_REF_NAME#v}"
+            note="$(git log -1 --pretty=%s)"
+            target="both"
+          fi
+          echo "version=$ver" >> "$GITHUB_OUTPUT"
+          echo "changelog=$note" >> "$GITHUB_OUTPUT"
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+
+      - name: Build client and server bundles
+        run: |
+          python tools/prepare_release.py \
+            --version "${{ steps.meta.outputs.version }}" \
+            --changelog "${{ steps.meta.outputs.changelog }}" \
+            --integrity-jar tools/vendor/phystenia-integrity.jar \
+            --out /tmp/release-out
+
+      - name: Configure SSH keys and pinned host keys
+        run: |
+          install -d -m 700 ~/.ssh
+          cat <<'EOF' > ~/.ssh/known_hosts
+          177.1.187.72 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL7TiSpAHl0HCPfbvQR20zSCQql2ddAxfL/TMgotyqzT
+          80.47.3.89 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEssl3tWrOjgEspojxmtmXwYhFtrWBCSOHIox7E51ZCXCSdK9jpdWB+tbQ0yvyZ95xh95XHrYZaIZjbbfXoXcCA=
+          80.47.3.89 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDdrfX5lpQCYwZycJr2j/DacLtbbaSwaYE0ZqelnE1vult8SC5vI3e9qedZ0v51cgCnNoCdsC29ruJpRYnp/+9cCadKrFdGa/ugs/4GwhN3oZht047a4k3XV2T77LWzx0yy+2BpVOOfLKXyPCt3NlyjTBm+bfcx2xZM2pQbO2xZ2pIIyQ5lotL3XASsxqZDdJjdAAFWQbdi00Ged4Z0aMiJC86EHBpVKGS5LdKdBEXj4YiyP2L2poXgjH7jGkHfY7FHmFtDU0RRl0fGTz7MDTI65CBjtSZYDnVRsb3a69owcyN3TF2KU5BoR2qqk3e0oRNVdJwNwhQD2VwmY7R0CwiFiyLcIbIIUOhIAG6LlH8wABSKYz+j8LJDcoyFyR1bfCrzuMC6Tr/nql4h0LhQ6FWgAKxjGH0RZQmz2LwJa3MtCn5/T4GF/h7n8ziWFgKAkY/1vhKJx2NnDo1iPf5aSHNE/BzMcbx680XNbT8AQBVCeeXwQcK4bA19qDMp19OpYWU=
+          EOF
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Publish client modpack release to DE-1
+        if: steps.meta.outputs.target == 'both' || steps.meta.outputs.target == 'de1-only'
+        env:
+          DE1_SSH_KEY: ${{ secrets.DE1_SSH_KEY }}
+        run: |
+          test -n "$DE1_SSH_KEY"
+          printf '%s\n' "$DE1_SSH_KEY" > ~/.ssh/de1_key
+          chmod 600 ~/.ssh/de1_key
+          ssh -i ~/.ssh/de1_key -o IdentitiesOnly=yes -o UserKnownHostsFile=~/.ssh/known_hosts modpack-deploy@177.1.187.72 publish < /tmp/release-out/client-release.tar.gz
+
+      - name: Sync server modpack to PL-1
+        if: steps.meta.outputs.target == 'both' || steps.meta.outputs.target == 'pl1-only'
+        env:
+          PL1_SSH_KEY: ${{ secrets.PL1_SSH_KEY }}
+        run: |
+          test -n "$PL1_SSH_KEY"
+          printf '%s\n' "$PL1_SSH_KEY" > ~/.ssh/pl1_key
+          chmod 600 ~/.ssh/pl1_key
+          ssh -i ~/.ssh/pl1_key -o IdentitiesOnly=yes -o UserKnownHostsFile=~/.ssh/known_hosts modpack-sync@80.47.3.89 sync < /tmp/release-out/server-sync.tar.gz
+
+      - name: Remove temporary SSH keys
+        if: always()
+        run: rm -rf ~/.ssh /tmp/release-out
