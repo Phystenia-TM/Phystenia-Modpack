@@ -58,7 +58,7 @@ Authorization: Bearer <token>
     {
       "id": "11111111-2222-3333-4444-555555555555",
       "name": "Тест Тестович",
-      "look": "human:fair",
+      "look": "miqote/base/black",
       "female": true,
       "bust": 2,
       "static": 5,
@@ -67,7 +67,18 @@ Authorization: Bearer <token>
       "lastPlayed": 1763600000000,
       "current": true,
       "playing": false,
-      "skin": {"model": "slim", "url": "/v1/accounts/.../characters/.../skin.png"}
+      "skin": {"model": "slim", "url": "/v1/accounts/.../characters/.../skin.png"},
+      "appearance": {
+        "race": "miqote",
+        "variant": "base",
+        "color": "black",
+        "female": true,
+        "bust": 2,
+        "modelUrl": "/v1/races/miqote/base/black/model.json",
+        "textures": {
+          "0": "/v1/races/textures/miqote/skin_black.png"
+        }
+      }
     }
   ]
 }
@@ -78,12 +89,13 @@ Authorization: Bearer <token>
 | `online` | Аккаунт сейчас на сервере |
 | `current` | Персонаж в игре сейчас, а если игрок не в сети — последний сыгранный. Именно в него игрок попадёт при входе: сменить персонажа можно только на алтаре |
 | `max` | Сколько персонажей можно иметь на аккаунт |
-| `look` | Облик расы, как его хранит мод: строка-идентификатор |
+| `look` | Облик расы, как его хранит мод: `"race/variant/color"` или `""` для человека |
 | `female` / `bust` | Пол и размер фигуры (0…4) для модели |
 | `static` / `staticLabel` | Номер статика персонажа (`#N`) или `null` |
 | `created` / `lastPlayed` | Время в мс Unix |
 | `current` / `playing` | У персонажа: этот ли текущий / играет ли им кто-то прямо сейчас |
 | `skin` | Свой скин персонажа: `model` — `classic` или `slim`, `url` — путь на этом же API. `null` — у персонажа скин аккаунта |
+| `appearance` | Разобранный облик: `race` (`"human"` или id расы), `variant` / `color` (`null` для человека), `female`, `bust` (0…4), `modelUrl` (путь к готовой модели или `null` для человека), `textures` (словарь `ключ -> url` текстур модели) |
 
 Ошибки:
 - `400 {"error":"bad_account"}` — UUID кривой;
@@ -93,6 +105,24 @@ Authorization: Bearer <token>
 ### `GET /v1/accounts/{accountUuid}/characters/{characterId}/skin.png`
 
 PNG скина персонажа, 64×64. `404 {"error":"no_skin"}`, если у персонажа скин аккаунта или такого персонажа нет.
+
+### `GET /v1/races`
+
+Каталог рас, вариантов ушей/рогов, цветов с русскими названиями из локализации мода и параметрами фигуры `bust` (масштаб по индексам 0…4). Кешируется (`Cache-Control: public, max-age=86400`).
+
+### `GET /v1/races/{race}/{variant}/{color}/model.json`
+
+Самодостаточная 3D-модель ушей/рогов для выбранного облика:
+- `parent` уже развёрнут в `elements`, `display` и `textures`;
+- ссылки в `textures` переписаны на пути `/v1/races/textures/{race}/{file}.png`;
+- нестандартное поле `phcore:rotation` (`{"origin":[x,y,z], "x":deg, "y":deg, "z":deg}`) задаёт трёхосевой поворот элемента;
+- `display.head` задаёт смещение/масштаб крепления к голове игрока.
+
+Ошибка: `404 {"error":"unknown_look"}`.
+
+### `GET /v1/races/textures/{race}/{file}.png`
+
+PNG-текстура расы. Ошибка: `404 {"error":"no_texture"}`.
 
 ## Как лучше встроить
 
