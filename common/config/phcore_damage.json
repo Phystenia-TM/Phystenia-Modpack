@@ -1,12 +1,13 @@
-{
-  "defense_scale": 0.1,
-  "kcc_defense_negation": 0.0022,
-  "vanilla_armor_negation": 0.025,
+﻿{
+  "version": 3,
+  "defense_scale": 0.38,
+  "kcc_defense_negation": 0.0034,
+  "vanilla_armor_negation": 0.032,
   "vanilla_toughness_negation": 0.015,
-  "max_negation": 0.7,
-  "defense_negation_per_point": 0.004,
-  "max_defense_negation": 0.25,
-  "status_resistance_scale": 100.0,
+  "max_negation": 0.85,
+  "defense_negation_per_point": 0.0075,
+  "max_defense_negation": 0.78,
+  "status_resistance_scale": 60.0,
   "effect_resistance_scale": 200.0,
   "min_effect_duration_ticks": 20
 }
