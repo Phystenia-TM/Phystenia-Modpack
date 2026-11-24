@@ -1,6 +1,6 @@
 # Phystenia Modpack
 
-Исходники сборки Phystenia: Minecraft **1.21.1**, NeoForge **21.1.248**.
+Исходники сборки Phystenia: Minecraft **1.21.1**, NeoForge **21.1.262**.
 Один репозиторий — одна правда для игрового сервера PL-1 и для лаунчера.
 
 ```text

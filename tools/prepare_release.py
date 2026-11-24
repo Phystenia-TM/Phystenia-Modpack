@@ -18,7 +18,7 @@ import urllib.request
 from pathlib import Path
 
 MINECRAFT_VERSION = "1.21.1"
-NEOFORGE_VERSION = "21.1.248"
+NEOFORGE_VERSION = "21.1.262"
 AUTHLIB_INJECTOR_URL = "https://authlib-injector.yushi.moe/artifact/56/authlib-injector-1.2.8.jar"
 AUTHLIB_INJECTOR_SHA256 = "9c7f4343e6c82034958ffb48c14a2cb0c85928be7283103ce17da00c6d5a7b10"
 AUTHLIB_INJECTOR_PATH = "agents/authlib-injector.jar"
