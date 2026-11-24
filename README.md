@@ -8,7 +8,7 @@ common/   идёт И на сервер PL-1, И в лаунчер
 client/   только игрокам (на PL-1 не едет)
 server/   только PL-1 (в лаунчер не едет)
 phcore/   (опционально) исходники самописного мода — пока не добавлены
-explosion-optimizer/  исходники серверного мода оптимизации взрывов TNT (jar → server/mods)
+explosion-optimizer/  исходники серверного мода оптимизации взрывов TNT (собирается в CI → server/mods)
 licenses.json  реестр модов: файл, SHA-256, modId, версия, лицензия
 ```
 
@@ -42,10 +42,14 @@ python tools/assemble.py client dist/client.zip
 
 ## Explosion Optimizer
 
-Серверный мод оптимизации массовых взрывов TNT, исходники в `explosion-optimizer/` (подробности — в его README).
-Workflow **Explosion Optimizer Build** при изменении исходников в `main` собирает мод, кладёт jar в `server/mods`,
-обновляет `licenses.json` (`tools/sync_built_mod.py`) и коммитит. На PL-1 мод уезжает обычным деплоем:
-**Modpack Validate & Deploy** с `target: pl1-only` (или тег `v*`). Игрокам мод ставить не нужно.
+Серверный мод оптимизации массовых взрывов TNT. В репозитории лежат только исходники (`explosion-optimizer/`),
+готовый jar не коммитится. **Modpack Validate & Deploy** перед проверкой и выкаткой запускает
+`tools/build_source_mods.sh`: собирает мод (JDK 21), кладёт jar в `server/mods` и дописывает запись в
+`licenses.json` — только в рабочей копии CI. На PL-1 мод уезжает обычным деплоем (`target: pl1-only` или тег `v*`).
+Игрокам мод ставить не нужно.
+
+Локально для полного серверного комплекта: `bash tools/build_source_mods.sh`, затем `python tools/assemble.py server dist/server`
+(скрипт меняет `licenses.json` в рабочей копии — эти изменения не коммитим).
 
 ## Происхождение
 

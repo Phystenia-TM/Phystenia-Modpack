@@ -41,6 +41,18 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build source mods (explosion-optimizer -> server/mods)
+        run: bash tools/build_source_mods.sh
+
       - name: Validate layers, hashes, licenses, and release packaging
         run: |
           test -f tools/vendor/phystenia-integrity.jar
@@ -66,6 +78,18 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build source mods (explosion-optimizer -> server/mods)
+        run: bash tools/build_source_mods.sh
 
       - name: Determine release version and changelog
         id: meta

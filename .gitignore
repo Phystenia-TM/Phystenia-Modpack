@@ -5,3 +5,6 @@ phystenia-server.json
 # Build output
 dist/
 __pycache__/
+
+# Built from sources by tools/build_source_mods.sh
+server/mods/explosion-optimizer-neoforge-*.jar
