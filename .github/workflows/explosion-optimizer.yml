@@ -1,0 +1,91 @@
+name: Explosion Optimizer Build
+
+# Builds the server-side mod from explosion-optimizer/ and keeps server/mods + licenses.json in sync.
+# Rollout to PL-1 stays in deploy.yml ("Modpack Validate & Deploy", target pl1-only or a v* tag).
+
+on:
+  pull_request:
+    paths:
+      - 'explosion-optimizer/**'
+      - '.github/workflows/explosion-optimizer.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'explosion-optimizer/**'
+      - '.github/workflows/explosion-optimizer.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: explosion-optimizer-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout modpack repository with LFS
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build mod
+        working-directory: explosion-optimizer
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+      - name: Locate jar and version
+        id: meta
+        run: |
+          ver="$(grep '^mod_version=' explosion-optimizer/gradle.properties | cut -d= -f2 | tr -d '\r')"
+          jar="$(ls explosion-optimizer/build/libs/explosion-optimizer-neoforge-*-"$ver".jar)"
+          echo "version=$ver" >> "$GITHUB_OUTPUT"
+          echo "jar=$jar" >> "$GITHUB_OUTPUT"
+
+      - name: Upload jar artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: explosion-optimizer-${{ steps.meta.outputs.version }}
+          path: ${{ steps.meta.outputs.jar }}
+
+      - name: Update server/mods and licenses.json
+        id: sync
+        env:
+          JAR: ${{ steps.meta.outputs.jar }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          result="$(python3 tools/sync_built_mod.py \
+            --jar "$JAR" --side server \
+            --file-prefix explosion-optimizer-neoforge- \
+            --mod-id explosionopt --name "Explosion Optimizer" \
+            --version "$VERSION" --license "All Rights Reserved")"
+          echo "$result"
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+
+      - name: Validate server bundle
+        run: python3 tools/assemble.py server /tmp/check-server
+
+      - name: Commit rebuilt jar to main
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.sync.outputs.result == 'changed'
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          git lfs install --local
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A server/mods common/mods client/mods licenses.json
+          git commit -m "chore: rebuild explosion-optimizer $VERSION"
+          git pull --rebase origin main
+          git push origin HEAD:main

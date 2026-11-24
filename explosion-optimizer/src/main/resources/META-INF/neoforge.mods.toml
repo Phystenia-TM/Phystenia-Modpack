@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="explosionopt"
+version="${file.jarVersion}"
+displayName="Explosion Optimizer"
+description='''
+Optimizes massive TNT explosions: TNT merging, cheaper entity exposure, parallel ray batching,
+batched neighbor updates, drop merging and client effect limits.
+'''
+
+[[mixins]]
+config="explosionopt.mixins.json"
+
+[[dependencies.explosionopt]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.explosionopt]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

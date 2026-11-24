@@ -1430,6 +1430,20 @@
       "homepage": null,
       "source": null,
       "redistributionConfirmed": true
+    },
+    {
+      "path": "server/mods/explosion-optimizer-neoforge-1.21.1-1.0.0.jar",
+      "side": "server",
+      "file": "explosion-optimizer-neoforge-1.21.1-1.0.0.jar",
+      "sha256": "22f6a66a623cdbee17c62cad3eaac8aa9550a6ebbfce560d3bff1e5924d8a4b3",
+      "size": 54836,
+      "modId": "explosionopt",
+      "name": "Explosion Optimizer",
+      "version": "1.0.0",
+      "license": "All Rights Reserved",
+      "homepage": null,
+      "source": null,
+      "redistributionConfirmed": true
     }
   ]
 }

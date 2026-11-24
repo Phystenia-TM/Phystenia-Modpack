@@ -8,6 +8,7 @@ common/   идёт И на сервер PL-1, И в лаунчер
 client/   только игрокам (на PL-1 не едет)
 server/   только PL-1 (в лаунчер не едет)
 phcore/   (опционально) исходники самописного мода — пока не добавлены
+explosion-optimizer/  исходники серверного мода оптимизации взрывов TNT (jar → server/mods)
 licenses.json  реестр модов: файл, SHA-256, modId, версия, лицензия
 ```
 
@@ -38,6 +39,13 @@ python tools/assemble.py client dist/client.zip
   `license`, и `redistributionConfirmed: true` только после проверки, что лицензия разрешает распространение.
   Публикация в лаунчере требует подтверждения прав на каждый файл.
 - Пустые папки (`defaultconfigs`, `kubejs`, `scripts`, `server/mods`) держатся файлами `.gitkeep`.
+
+## Explosion Optimizer
+
+Серверный мод оптимизации массовых взрывов TNT, исходники в `explosion-optimizer/` (подробности — в его README).
+Workflow **Explosion Optimizer Build** при изменении исходников в `main` собирает мод, кладёт jar в `server/mods`,
+обновляет `licenses.json` (`tools/sync_built_mod.py`) и коммитит. На PL-1 мод уезжает обычным деплоем:
+**Modpack Validate & Deploy** с `target: pl1-only` (или тег `v*`). Игрокам мод ставить не нужно.
 
 ## Происхождение
 

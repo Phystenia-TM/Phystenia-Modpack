@@ -1,0 +1,12 @@
+# Gradle / build
+.gradle/
+build/
+out/
+# Dev runs (test world, logs, configs)
+run/
+runs/
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
