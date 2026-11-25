@@ -19,6 +19,7 @@ public final class ExplosionOpt {
     public ExplosionOpt(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, Config.COMMON_SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, Config.CLIENT_SPEC);
+        DebugCommands.registerIfEnabled();
 
         NeoForge.EVENT_BUS.addListener(LevelTickEvent.Pre.class, e -> {
             if (e.getLevel() instanceof ServerLevel) {

@@ -42,10 +42,11 @@ python tools/assemble.py client dist/client.zip
 
 ## Explosion Optimizer
 
-Серверный мод оптимизации массовых взрывов TNT. В репозитории лежат только исходники (`explosion-optimizer/`),
+Серверный мод: оптимизация массовых взрывов TNT и сглаживание подгрузки чанков при быстром полёте. В репозитории лежат только исходники (`explosion-optimizer/`),
 готовый jar не коммитится. **Modpack Validate & Deploy** перед проверкой и выкаткой запускает
 `tools/build_source_mods.sh`: собирает мод (JDK 21), кладёт jar в `server/mods` и дописывает запись в
-`licenses.json` — только в рабочей копии CI. На PL-1 мод уезжает обычным деплоем (`target: pl1-only` или тег `v*`).
+`licenses.json` — только в рабочей копии CI. На PL-1 мод уезжает обычным деплоем: **`target: both`** (или тег `v*`). `pl1-only` годится только с той же
+версией, что сейчас стоит у игроков в лаунчере, иначе `phystenia-integrity` отклонит вход (`Release mismatch`).
 Игрокам мод ставить не нужно.
 
 Локально для полного серверного комплекта: `bash tools/build_source_mods.sh`, затем `python tools/assemble.py server dist/server`

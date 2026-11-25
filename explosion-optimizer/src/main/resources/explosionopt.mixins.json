@@ -4,11 +4,14 @@
   "package": "ru.nikkey.explosionopt.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "ChunkMapMixin",
+    "ChunkSerializerMixin",
     "EntityMixin",
     "ExplosionAccessor",
     "ExplosionDamageCalculatorMixin",
     "ExplosionMixin",
     "LevelMixin",
+    "PlayerChunkSenderMixin",
     "PrimedTntAccessor",
     "PrimedTntMixin",
     "TntBlockMixin"

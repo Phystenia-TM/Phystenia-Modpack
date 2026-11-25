@@ -38,6 +38,11 @@ public final class Config {
     public static final ModConfigSpec.BooleanValue BATCH_NEIGHBOR_UPDATES;
     public static final ModConfigSpec.BooleanValue FAST_ENTITY_COLLISIONS;
 
+    // --- Chunk loading / unloading
+    public static final ModConfigSpec.BooleanValue CHUNK_BIOME_CODEC_CACHE;
+    public static final ModConfigSpec.BooleanValue CHUNK_TYPE_CACHE_NO_SHRINK;
+    public static final ModConfigSpec.IntValue CHUNK_MAX_SENDS_PER_TICK;
+
     // --- Drops
     public static final ModConfigSpec.EnumValue<DropMode> DROP_MODE;
     public static final ModConfigSpec.IntValue DROP_MERGE_CELL;
@@ -102,6 +107,15 @@ public final class Config {
         FAST_ENTITY_COLLISIONS = b.comment("Primed TNT and items skip the entity collision scan when no collidable entity",
                         "(boat, minecart, shulker...) is nearby. Same result as vanilla, removes O(N^2) for dense TNT")
                 .define("fastEntityCollisions", true);
+        b.pop();
+
+        b.comment("Chunk loading/unloading smoothing (players moving fast through the world)").push("chunks");
+        CHUNK_BIOME_CODEC_CACHE = b.comment("Build the biome codec used by chunk save/load once instead of for every chunk")
+                .define("biomeCodecCache", true);
+        CHUNK_TYPE_CACHE_NO_SHRINK = b.comment("Stop the chunk type cache of ChunkMap from rebuilding its table on unloads (needs restart)")
+                .define("chunkTypeCacheNoShrink", true);
+        CHUNK_MAX_SENDS_PER_TICK = b.comment("Max chunk packets sent to one player per tick (vanilla: up to 64). 0 = vanilla")
+                .defineInRange("maxSendsPerPlayerPerTick", 16, 0, 64);
         b.pop();
 
         b.comment("Item drops from explosions").push("drops");

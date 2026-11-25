@@ -27,6 +27,7 @@ neoForge {
         server {
             server()
             programArgument '--nogui'
+            systemProperty 'explosionopt.debug', 'true'
         }
         configureEach {
             logLevel = org.slf4j.event.Level.INFO
