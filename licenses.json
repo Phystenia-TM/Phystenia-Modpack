@@ -116,20 +116,6 @@
       "redistributionConfirmed": true
     },
     {
-      "path": "client/mods/forgematica-0.4.2+mc1.21.1.jar",
-      "side": "client",
-      "file": "forgematica-0.4.2+mc1.21.1.jar",
-      "sha256": "e19f1653c2f72c771bca2c21519620b71cb32511e25698ba70d5654d50e96c2d",
-      "size": 1646155,
-      "modId": "forgematica",
-      "name": "Forgematica",
-      "version": "0.4.2+mc1.21.1",
-      "license": "LGPLv3",
-      "homepage": "https://github.com/CagayakeGirls/litematica-neoforge",
-      "source": null,
-      "redistributionConfirmed": true
-    },
-    {
       "path": "client/mods/forgified-fabric-api-0.116.15+2.3.5+1.21.1.jar",
       "side": "client",
       "file": "forgified-fabric-api-0.116.15+2.3.5+1.21.1.jar",
