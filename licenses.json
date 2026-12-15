@@ -186,6 +186,20 @@
       "redistributionConfirmed": true
     },
     {
+      "path": "client/mods/phystenia-ui-1.0.0.jar",
+      "side": "client",
+      "file": "phystenia-ui-1.0.0.jar",
+      "sha256": "3302db6fa775974b19f0635b62a3a7abdc08350ea30e35bc7aeef7ae3f875b80",
+      "size": 13697929,
+      "modId": "phystenia_ui",
+      "name": "Phystenia UI",
+      "version": "1.0.0",
+      "license": "All Rights Reserved",
+      "homepage": "https://phystenia.life",
+      "source": null,
+      "redistributionConfirmed": true
+    },
+    {
       "path": "client/mods/sodium-neoforge-0.6.13+mc1.21.1.jar",
       "side": "client",
       "file": "sodium-neoforge-0.6.13+mc1.21.1.jar",
