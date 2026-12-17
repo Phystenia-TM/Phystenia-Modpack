@@ -564,20 +564,6 @@
       "redistributionConfirmed": true
     },
     {
-      "path": "common/mods/kaleidoscope_ImmersiveEating-neoforge1.21.1-1.5.5.jar",
-      "side": "common",
-      "file": "kaleidoscope_ImmersiveEating-neoforge1.21.1-1.5.5.jar",
-      "sha256": "b6cb46f4da33054771f8a4ec04f61f02b96be5753237c3fe64ed3639c26d955d",
-      "size": 2733893,
-      "modId": "food",
-      "name": "Kaleidoscope: ImmersiveEating",
-      "version": "1.5.5",
-      "license": "GNU GPL 3.0",
-      "homepage": null,
-      "source": null,
-      "redistributionConfirmed": true
-    },
-    {
       "path": "common/mods/kaleidoscopetavern-1.2.0-neoforge+mc1.21.1.jar",
       "side": "common",
       "file": "kaleidoscopetavern-1.2.0-neoforge+mc1.21.1.jar",
