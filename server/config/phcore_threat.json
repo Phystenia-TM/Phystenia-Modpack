@@ -1,0 +1,15 @@
+{
+  "damage_threat_per_percent": 1.5,
+  "max_threat": 100.0,
+  "taunt_threat": 200.0,
+  "taunt_default_seconds": 4.0,
+  "overheal_threat_per_percent": 0.5,
+  "overheal_radius": 32.0,
+  "decay_delay_seconds": 5.0,
+  "decay_per_second": 4.0,
+  "switch_margin": 1.1,
+  "forget_distance": 48.0,
+  "class_multipliers": {
+    "shield": 1.5
+  }
+}
