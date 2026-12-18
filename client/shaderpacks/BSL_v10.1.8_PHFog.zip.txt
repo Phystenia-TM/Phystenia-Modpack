@@ -1,3 +1,8 @@
-#Mon Nov 16 22:56:40 CET 2026
-shadowDistance=512.0
-shadowMapResolution=3072
+#Thu Dec 17 16:44:56 CET 2026
+AO=false
+LIGHT_SHAFT=false
+SHADOW_COLOR=false
+SHADOW_FILTER=false
+TAA=false
+shadowDistance=128.0
+shadowMapResolution=1024
