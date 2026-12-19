@@ -270,34 +270,6 @@
       "redistributionConfirmed": true
     },
     {
-      "path": "common/mods/Jade-1.21.1-NeoForge-15.10.6.jar",
-      "side": "common",
-      "file": "Jade-1.21.1-NeoForge-15.10.6.jar",
-      "sha256": "276f1f65a20d04f536989c4f311949d770b52c440c23c2b904a08860f3c93810",
-      "size": 726853,
-      "modId": "jade",
-      "name": "Jade",
-      "version": "15.10.6+neoforge",
-      "license": "CC-BY-NC-SA-4.0",
-      "homepage": "https://www.curseforge.com/minecraft/mc-mods/jade",
-      "source": null,
-      "redistributionConfirmed": true
-    },
-    {
-      "path": "common/mods/JadeAddons-1.21.1-NeoForge-6.1.1.jar",
-      "side": "common",
-      "file": "JadeAddons-1.21.1-NeoForge-6.1.1.jar",
-      "sha256": "ebf500331c07a4c67147f61ad8a5e3b186afa49f70028904a639229fdf40f372",
-      "size": 75431,
-      "modId": "jadeaddons",
-      "name": "Jade Addons",
-      "version": "6.1.1+neoforge",
-      "license": "ARR",
-      "homepage": "https://www.curseforge.com/minecraft/mc-mods/jade-addons",
-      "source": null,
-      "redistributionConfirmed": true
-    },
-    {
       "path": "common/mods/Oh-The-Biomes-Weve-Gone-NeoForge-2.6.0.jar",
       "side": "common",
       "file": "Oh-The-Biomes-Weve-Gone-NeoForge-2.6.0.jar",
