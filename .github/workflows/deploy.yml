@@ -4,9 +4,15 @@ on:
   pull_request:
   push:
     branches: [main]
-    tags: ['v*']
+    tags: ['v*', 'dev-v*']
   workflow_dispatch:
     inputs:
+      environment:
+        description: 'Release environment (dev = test server only, prod = production)'
+        required: true
+        default: dev
+        type: choice
+        options: [dev, prod]
       version:
         description: 'Release version (for example, 1.0.0)'
         required: true
@@ -66,7 +72,7 @@ jobs:
 
   deploy:
     needs: validate
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v') || startsWith(github.ref, 'refs/tags/dev-v')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout modpack repository with LFS
@@ -91,31 +97,50 @@ jobs:
       - name: Build source mods (explosion-optimizer -> server/mods)
         run: bash tools/build_source_mods.sh
 
-      - name: Determine release version and changelog
+      - name: Determine release version, channel and changelog
         id: meta
         env:
           EVENT_NAME: ${{ github.event_name }}
+          INPUT_ENVIRONMENT: ${{ inputs.environment }}
           INPUT_VERSION: ${{ inputs.version }}
           INPUT_CHANGELOG: ${{ inputs.changelog }}
           INPUT_TARGET: ${{ inputs.target }}
         run: |
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            channel="$INPUT_ENVIRONMENT"
             ver="$INPUT_VERSION"
+            if [ "$channel" = "dev" ] && [[ "$ver" != dev-* ]]; then
+              ver="dev-$ver"
+            fi
             note="$INPUT_CHANGELOG"
             target="$INPUT_TARGET"
+          elif [[ "$GITHUB_REF_NAME" == dev-v* ]]; then
+            channel="dev"
+            ver="dev-${GITHUB_REF_NAME#dev-v}"
+            note="$(git log -1 --pretty=%s)"
+            target="both"
           else
+            channel="prod"
             ver="${GITHUB_REF_NAME#v}"
             note="$(git log -1 --pretty=%s)"
             target="both"
           fi
+          if [ "$channel" = "dev" ]; then
+            pl1_cmd="sync-dev"
+          else
+            pl1_cmd="sync"
+          fi
           echo "version=$ver" >> "$GITHUB_OUTPUT"
+          echo "channel=$channel" >> "$GITHUB_OUTPUT"
           echo "changelog=$note" >> "$GITHUB_OUTPUT"
           echo "target=$target" >> "$GITHUB_OUTPUT"
+          echo "pl1_cmd=$pl1_cmd" >> "$GITHUB_OUTPUT"
 
       - name: Build client and server bundles
         run: |
           python tools/prepare_release.py \
             --version "${{ steps.meta.outputs.version }}" \
+            --channel "${{ steps.meta.outputs.channel }}" \
             --changelog "${{ steps.meta.outputs.changelog }}" \
             --integrity-jar tools/vendor/phystenia-integrity.jar \
             --out /tmp/release-out
@@ -140,15 +165,16 @@ jobs:
           ssh-keygen -yf ~/.ssh/de1_key >/dev/null
           ssh -i ~/.ssh/de1_key -o BatchMode=yes -o IdentitiesOnly=yes -o UserKnownHostsFile=~/.ssh/known_hosts modpack-deploy@177.1.187.72 publish < /tmp/release-out/client-release.tar.gz
 
-      - name: Sync server modpack to PL-1
+      - name: Sync server modpack to PL-1 (${{ steps.meta.outputs.channel }})
         if: steps.meta.outputs.target == 'both' || steps.meta.outputs.target == 'pl1-only'
         env:
           PL1_SSH_KEY: ${{ secrets.PL1_SSH_KEY }}
+          PL1_CMD: ${{ steps.meta.outputs.pl1_cmd }}
         run: |
           test -n "$PL1_SSH_KEY"
           python3 -c 'import base64,os,pathlib; v=os.environ["PL1_SSH_KEY"].replace("\r","").strip(); b=(v+"\n").encode() if "BEGIN " in v else base64.b64decode("".join(v.split())); p=pathlib.Path.home()/".ssh/pl1_key"; p.write_bytes(b if b.endswith(b"\n") else b+b"\n"); p.chmod(0o600)'
           ssh-keygen -yf ~/.ssh/pl1_key >/dev/null
-          ssh -i ~/.ssh/pl1_key -o BatchMode=yes -o IdentitiesOnly=yes -o UserKnownHostsFile=~/.ssh/known_hosts modpack-sync@80.47.3.89 sync < /tmp/release-out/server-sync.tar.gz
+          ssh -i ~/.ssh/pl1_key -o BatchMode=yes -o IdentitiesOnly=yes -o UserKnownHostsFile=~/.ssh/known_hosts modpack-sync@80.47.3.89 "$PL1_CMD" < /tmp/release-out/server-sync.tar.gz
 
       - name: Remove temporary SSH keys
         if: always()

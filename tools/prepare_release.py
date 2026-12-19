@@ -181,6 +181,7 @@ def write_client_bundle(
     files: dict[str, Path],
     meta: dict[str, dict],
     force_folders: set[str],
+    channel: str = "prod",
 ) -> None:
     """Create client-release.tar.gz with deduplicated blobs and manifest.json."""
     total_bytes = sum(item["size"] for item in meta.values())
@@ -192,6 +193,7 @@ def write_client_bundle(
     manifest = {
         "schema": 1,
         "version": version,
+        "channel": channel,
         "minecraft": MINECRAFT_VERSION,
         "neoforge": NEOFORGE_VERSION,
         "changelog": changelog,
@@ -233,11 +235,18 @@ def write_client_bundle(
         manifest_tmp.unlink(missing_ok=True)
 
 
-def write_server_bundle(out_path: Path, version: str, files: dict[str, Path], meta: dict[str, dict]) -> None:
+def write_server_bundle(
+    out_path: Path,
+    version: str,
+    files: dict[str, Path],
+    meta: dict[str, dict],
+    channel: str = "prod",
+) -> None:
     """Create server-sync.tar.gz containing managed server files and version metadata."""
     release_meta = {
         "schema": 1,
         "version": version,
+        "channel": channel,
         "minecraft": MINECRAFT_VERSION,
         "neoforge": NEOFORGE_VERSION,
         "files": {rel: {"sha256": meta[rel]["sha256"], "size": meta[rel]["size"]} for rel in sorted(files)},
@@ -275,6 +284,7 @@ def inject_runtime_jars(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", required=True, help="Release version identifier, e.g. 1.0.0")
+    parser.add_argument("--channel", choices=("prod", "dev"), default="prod", help="Target release channel")
     parser.add_argument("--changelog", default="", help="Human-readable release notes")
     parser.add_argument("--out", required=True, help="Output directory for release bundles")
     parser.add_argument("--integrity-jar", type=Path, default=None, help="Path to built phystenia-integrity JAR")
@@ -306,9 +316,9 @@ def main() -> None:
     server_meta = check_mod_metadata(root, server_files, registry)
 
     out_dir = Path(args.out).resolve()
-    write_client_bundle(out_dir / "client-release.tar.gz", args.version, args.changelog, client_files, client_meta, force_folders)
-    write_server_bundle(out_dir / "server-sync.tar.gz", args.version, server_files, server_meta)
-    print(f"Prepared release {args.version}: client={len(client_files)} files, server={len(server_files)} files -> {out_dir}")
+    write_client_bundle(out_dir / "client-release.tar.gz", args.version, args.changelog, client_files, client_meta, force_folders, channel=args.channel)
+    write_server_bundle(out_dir / "server-sync.tar.gz", args.version, server_files, server_meta, channel=args.channel)
+    print(f"Prepared release {args.version} (channel={args.channel}): client={len(client_files)} files, server={len(server_files)} files -> {out_dir}")
 
 
 if __name__ == "__main__":
