@@ -14,7 +14,7 @@
   "enable_client_projectile_hurtbox": false,
   "enable_reach_attribute_hitbox_scaling": true,
   "enable_blocking_movement_slowdown": true,
-  "enable_changed_bandage_use": false,
+  "equipment_durability_multiplier": 3.0,
   "attacks_do_not_consume_stamina": false,
   "enable_automatic_humanoid_ai_compatibility": true,
   "enable_mounted_combat": true,
