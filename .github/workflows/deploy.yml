@@ -136,7 +136,12 @@ jobs:
           CHANNELS: ${{ steps.meta.outputs.channels }}
           BASE_VERSION: ${{ steps.meta.outputs.base_version }}
           CHANGELOG: ${{ steps.meta.outputs.changelog }}
+          TARGET: ${{ steps.meta.outputs.target }}
         run: |
+          slim_flag=""
+          if [ "$TARGET" = "both" ]; then
+            slim_flag="--slim-server-bundle"
+          fi
           for ch in $CHANNELS; do
             ver="$BASE_VERSION"
             if [ "$ch" = "dev" ] && [[ "$ver" != dev-* ]]; then
@@ -147,7 +152,9 @@ jobs:
               --channel "$ch" \
               --changelog "$CHANGELOG" \
               --integrity-jar tools/vendor/phystenia-integrity.jar \
+              $slim_flag \
               --out "/tmp/release-out/$ch"
+            ls -lh "/tmp/release-out/$ch"
           done
 
       - name: Configure SSH keys and pinned host keys
@@ -171,7 +178,7 @@ jobs:
           ssh-keygen -yf ~/.ssh/de1_key >/dev/null
           for ch in $CHANNELS; do
             echo "=== Publishing channel: $ch to DE-1 ==="
-            ssh -i ~/.ssh/de1_key -o BatchMode=yes -o IdentitiesOnly=yes -o UserKnownHostsFile=~/.ssh/known_hosts modpack-deploy@177.1.187.72 publish < "/tmp/release-out/$ch/client-release.tar.gz"
+            ssh -i ~/.ssh/de1_key -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o UserKnownHostsFile=~/.ssh/known_hosts modpack-deploy@177.1.187.72 publish < "/tmp/release-out/$ch/client-release.tar.gz"
           done
 
       - name: Sync server modpack to PL-1 (${{ steps.meta.outputs.channels }})
@@ -190,7 +197,7 @@ jobs:
               pl1_cmd="sync"
             fi
             echo "=== Syncing channel: $ch to PL-1 ($pl1_cmd) ==="
-            ssh -i ~/.ssh/pl1_key -o BatchMode=yes -o IdentitiesOnly=yes -o UserKnownHostsFile=~/.ssh/known_hosts modpack-sync@80.47.3.89 "$pl1_cmd" < "/tmp/release-out/$ch/server-sync.tar.gz"
+            ssh -i ~/.ssh/pl1_key -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o UserKnownHostsFile=~/.ssh/known_hosts modpack-sync@80.47.3.89 "$pl1_cmd" < "/tmp/release-out/$ch/server-sync.tar.gz"
           done
 
       - name: Remove temporary SSH keys

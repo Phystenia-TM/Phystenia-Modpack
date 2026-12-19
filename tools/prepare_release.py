@@ -241,15 +241,42 @@ def write_server_bundle(
     files: dict[str, Path],
     meta: dict[str, dict],
     channel: str = "prod",
-) -> None:
-    """Create server-sync.tar.gz containing managed server files and version metadata."""
+    de1_available_hashes: set[str] | None = None,
+) -> tuple[int, int]:
+    """Create server-sync.tar.gz containing managed server files and version metadata.
+
+    When de1_available_hashes is provided (--slim-server-bundle), large files whose exact
+    SHA-256 blob is already published to DE-1 are omitted from the tarball and fetched on
+    PL-1 from local disk cache or DE-1 with strict SHA-256 verification.
+    """
+    embedded = 0
+    omitted = 0
+    files_meta: dict[str, dict] = {}
+    to_embed: list[str] = []
+
+    for rel in sorted(files):
+        info = meta[rel]
+        sha = info["sha256"]
+        size = info["size"]
+        can_omit = (
+            de1_available_hashes is not None
+            and sha in de1_available_hashes
+            and size > 64 * 1024
+        )
+        files_meta[rel] = {"sha256": sha, "size": size, "from_de1": can_omit}
+        if can_omit:
+            omitted += 1
+        else:
+            embedded += 1
+            to_embed.append(rel)
+
     release_meta = {
         "schema": 1,
         "version": version,
         "channel": channel,
         "minecraft": MINECRAFT_VERSION,
         "neoforge": NEOFORGE_VERSION,
-        "files": {rel: {"sha256": meta[rel]["sha256"], "size": meta[rel]["size"]} for rel in sorted(files)},
+        "files": files_meta,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile("wb", delete=False, dir=out_path.parent, suffix=".json") as mf:
@@ -259,10 +286,11 @@ def write_server_bundle(
     try:
         with tarfile.open(out_path, "w:gz", compresslevel=1) as tar:
             tar.add(meta_tmp, arcname="release-meta.json")
-            for rel in sorted(files):
+            for rel in to_embed:
                 tar.add(files[rel], arcname=f"files/{rel}")
     finally:
         meta_tmp.unlink(missing_ok=True)
+    return embedded, omitted
 
 
 def inject_runtime_jars(
@@ -290,6 +318,7 @@ def main() -> None:
     parser.add_argument("--integrity-jar", type=Path, default=None, help="Path to built phystenia-integrity JAR")
     parser.add_argument("--authlib-cache", type=Path, default=Path("dist/.cache/authlib-injector-1.2.8.jar"))
     parser.add_argument("--skip-runtime-jars", action="store_true", help="Dry-run mode without integrity/authlib JARs")
+    parser.add_argument("--slim-server-bundle", action="store_true", help="Omit large server files already present in client bundle (fetched via PL-1 cache / DE-1)")
     parser.add_argument("--force-folders", default="mods,config,defaultconfigs,kubejs,scripts")
     args = parser.parse_args()
 
@@ -317,8 +346,16 @@ def main() -> None:
 
     out_dir = Path(args.out).resolve()
     write_client_bundle(out_dir / "client-release.tar.gz", args.version, args.changelog, client_files, client_meta, force_folders, channel=args.channel)
-    write_server_bundle(out_dir / "server-sync.tar.gz", args.version, server_files, server_meta, channel=args.channel)
-    print(f"Prepared release {args.version} (channel={args.channel}): client={len(client_files)} files, server={len(server_files)} files -> {out_dir}")
+    de1_hashes = {item["sha256"] for item in client_meta.values()} if args.slim_server_bundle else None
+    embedded, omitted = write_server_bundle(
+        out_dir / "server-sync.tar.gz",
+        args.version,
+        server_files,
+        server_meta,
+        channel=args.channel,
+        de1_available_hashes=de1_hashes,
+    )
+    print(f"Prepared release {args.version} (channel={args.channel}): client={len(client_files)} files, server={len(server_files)} files (embedded={embedded}, delta={omitted}) -> {out_dir}")
 
 
 if __name__ == "__main__":
